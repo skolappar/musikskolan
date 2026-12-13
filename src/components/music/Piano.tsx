@@ -17,7 +17,7 @@ export function Piano({ onPlayNote, onNoteRecorded }: PianoProps) {
   };
 
   return (
-    <div className="flex justify-center gap-1 md:gap-2">
+    <div className="flex w-full justify-center gap-1 md:gap-2">
       {pianoNotes.map((key) => (
         <button
           key={key.note}
@@ -27,13 +27,13 @@ export function Piano({ onPlayNote, onNoteRecorded }: PianoProps) {
             handleKeyPress(key.note);
           }}
           className={`
-            relative flex flex-col items-center justify-end
+            piano-key relative flex min-w-0 flex-1 flex-col items-center justify-end
             rounded-b-2xl pb-3 transition-all duration-100
             ${activeKey === key.note ? 'translate-y-1' : 'hover:-translate-y-1'}
             bounce-click
           `}
           style={{
-            width: 'clamp(40px, 10vw, 70px)',
+            maxWidth: 70,
             height: 'clamp(120px, 25vw, 180px)',
             backgroundColor: `hsl(var(--${key.color}))`,
             boxShadow: activeKey === key.note

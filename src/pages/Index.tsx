@@ -83,10 +83,10 @@ const Index = () => {
 
         {/* Learning section */}
         <p className="mb-4 mt-8 text-center font-fredoka text-xl text-foreground">…eller lär dig mer om musik 🎓</p>
-        <div className="grid grid-cols-3 gap-3">
-          <ModuleCard to="/lektioner" icon={GraduationCap} title="Dagens lektion" description="Lite varje dag!" color="orange-accent" />
-          <ModuleCard to="/noter" icon={BookOpen} title="Notskolan" description="Läs riktiga noter!" color="primary" delay={50} />
-          <ModuleCard to="/gehor" icon={Ear} title="Gehörslabbet" description="Träna dina öron!" color="cyan-accent" delay={100} />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <ModuleCard compact to="/lektioner" icon={GraduationCap} title="Dagens lektion" description="Lite varje dag!" color="orange-accent" />
+          <ModuleCard compact to="/noter" icon={BookOpen} title="Notskolan" description="Läs riktiga noter!" color="primary" delay={50} />
+          <ModuleCard compact to="/gehor" icon={Ear} title="Gehörslabbet" description="Träna dina öron!" color="cyan-accent" delay={100} />
         </div>
 
         {/* Recent badges */}

@@ -85,7 +85,7 @@ const SongBuilder = () => {
         <section className="grid grid-cols-5 gap-2">
           {(Object.keys(PARTS) as PartId[]).map(id => (
             <button key={id} onClick={() => song.length < MAX && setSong([...song, id])}
-              className="bounce-click rounded-2xl p-3 text-center font-fredoka font-bold text-primary-foreground shadow-lg transition-transform hover:scale-105"
+              className="bounce-click min-w-0 rounded-2xl px-1 py-3 text-center font-fredoka text-xs font-bold sm:p-3 sm:text-base text-primary-foreground shadow-lg transition-transform hover:scale-105"
               style={{ backgroundColor: `hsl(var(--${PARTS[id].color}))` }}>
               <div className="text-3xl">{PARTS[id].emoji}</div>{PARTS[id].label}
             </button>
@@ -101,7 +101,7 @@ const SongBuilder = () => {
                 style={{ backgroundColor: `hsl(var(--${PARTS[id].color}))` }}>
                 <span className="text-2xl">{PARTS[id].emoji}</span>{PARTS[id].label}
                 <button aria-label="Ta bort" onClick={() => setSong(song.filter((_, k) => k !== i))}
-                  className="absolute -right-2 -top-2 rounded-full bg-card p-1 text-destructive shadow"><Trash2 size={12} /></button>
+                  className="small-btn absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-card text-destructive shadow"><Trash2 size={14} /></button>
               </div>
             ))}
           </div>

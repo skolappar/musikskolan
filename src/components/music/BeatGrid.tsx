@@ -20,17 +20,18 @@ const rowLabels = ['🥁', '👏', '🎩', '✋', '🔴', '🟡', '💥', '🔔'
 
 export function BeatGrid({ grid, onToggle, currentStep = -1, isPlaying = false }: BeatGridProps) {
   return (
-    <div className="rounded-2xl bg-card p-4 shadow-xl">
-      <div className="grid gap-1">
+    <div className="rounded-2xl bg-card p-3 shadow-xl sm:p-4">
+      {/* 16 steps: on a phone the grid scrolls sideways instead of being cut off */}
+      <div className="grid gap-1 overflow-x-auto pb-1">
         {grid.map((row, rowIndex) => (
           <div key={rowIndex} className="flex items-center gap-1">
-            <span className="w-8 text-center text-lg">{rowLabels[rowIndex]}</span>
+            <span className="w-8 shrink-0 text-center text-lg">{rowLabels[rowIndex]}</span>
             {row.map((active, colIndex) => (
               <button
                 key={colIndex}
                 onClick={() => onToggle(rowIndex, colIndex)}
                 className={`
-                  h-10 w-10 rounded-lg transition-all duration-100
+                  beat-cell h-9 w-9 shrink-0 rounded-lg transition-all duration-100
                   ${colIndex % 4 === 0 ? 'border-l-2 border-l-muted' : ''}
                   ${currentStep === colIndex && isPlaying ? 'ring-2 ring-white ring-offset-2 ring-offset-card' : ''}
                 `}

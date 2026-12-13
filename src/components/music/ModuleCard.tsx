@@ -8,13 +8,15 @@ interface ModuleCardProps {
   description: string;
   color: string;
   delay?: number;
+  /** Phones: a full-width row (icon beside the text), as three narrow cards cut the titles off */
+  compact?: boolean;
 }
 
-export function ModuleCard({ to, icon: Icon, title, description, color, delay = 0 }: ModuleCardProps) {
+export function ModuleCard({ to, icon: Icon, title, description, color, delay = 0, compact = false }: ModuleCardProps) {
   return (
     <Link
       to={to}
-      className="group relative overflow-hidden rounded-3xl p-6 transition-all duration-300 hover:scale-105 bounce-click"
+      className={`group relative overflow-hidden rounded-3xl ${compact ? "p-4 sm:p-6" : "p-6"} transition-all duration-300 hover:scale-105 bounce-click`}
       style={{ 
         backgroundColor: `hsl(var(--${color}))`,
         animationDelay: `${delay}ms`,
@@ -23,8 +25,8 @@ export function ModuleCard({ to, icon: Icon, title, description, color, delay = 
       <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent" />
       <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/10 transition-transform group-hover:scale-150" />
       
-      <div className="relative z-10 flex flex-col items-center gap-4 text-center">
-        <div className="rounded-2xl bg-white/20 p-4 backdrop-blur-sm transition-transform group-hover:rotate-12">
+      <div className={`relative z-10 flex items-center gap-4 ${compact ? "flex-row text-left sm:flex-col sm:text-center" : "flex-col text-center"}`}>
+        <div className={`rounded-2xl bg-white/20 ${compact ? "p-3 sm:p-4" : "p-4"} backdrop-blur-sm transition-transform group-hover:rotate-12`}>
           <Icon size={48} className="text-white drop-shadow-lg" />
         </div>
         <div>

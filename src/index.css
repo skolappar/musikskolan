@@ -210,3 +210,13 @@ html, body, button, input, select, textarea {
   .min-h-screen > .mt-8 { margin-top: 0.75rem; }
   .min-h-screen > .mt-12 { margin-top: 0.75rem; }
 }
+
+/* Phones: the page titles beside the Hem button and the stars fit on one row */
+@media (max-width: 480px) {
+  header h1 { font-size: 1.2rem; line-height: 1.3; }
+}
+
+/* ux.css makes every button at least 44 × 44 px; these may be smaller so that they fit:
+   the 16 steps of the beat grid, the eight piano keys on a phone, the delete badge on a song part */
+button.beat-cell, button.piano-key { min-width: 0 !important; min-height: 0 !important; }
+button.small-btn { min-width: 28px !important; min-height: 28px !important; }
